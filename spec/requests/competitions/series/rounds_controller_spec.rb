@@ -38,6 +38,19 @@ RSpec.describe 'competitions/series/rounds' do
     end
   end
 
+  describe 'unknown person assessment' do
+    it 'returns not found' do
+      get "/#{competition.year}/#{competition.slug}/series/person_assessments/skrgg6cg63ke"
+      expect(response).to have_http_status(:not_found)
+
+      get "/#{competition.year}/#{competition.slug}/series/person_assessments/#{round.id}-unknown"
+      expect(response).to have_http_status(:not_found)
+
+      get "/#{competition.year}/#{competition.slug}/series/person_assessments/#{round.id}-unknown.pdf"
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   describe 'display round calculation' do
     before do
       view_sanitizer.gsub(%r{/series/rounds/\d+.pdf}, 'ROUND_URL_PDF')
