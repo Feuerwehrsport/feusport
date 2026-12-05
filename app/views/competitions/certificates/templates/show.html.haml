@@ -18,7 +18,7 @@
           %th= Certificates::Template.human_attribute_name :image
           - if @template.image.attached?
             %td= image_tag(certificates_background_path(@template), width: '100px')
-            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :image }, data: { turbo_method: :delete })
+            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :image }, data: { turbo_method: :delete, turbo_confirm: 'Hintergrundbild wirklich löschen?' })
           - else
             %td Nicht angegeben
             %td
@@ -26,7 +26,7 @@
           %th= Certificates::Template.human_attribute_name :font
           - if @template.font.attached?
             %td{ style: "font-family: certificates_template_#{@template.id}_regular" } Beispieltext
-            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :font }, data: { turbo_method: :delete })
+            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :font }, data: { turbo_method: :delete, turbo_confirm: 'Schriftart wirklich löschen?' })
           - else
             %td Nicht angegeben
             %td
@@ -34,7 +34,7 @@
           %th= Certificates::Template.human_attribute_name :font2
           - if @template.font2.attached?
             %td{ style: "font-family: certificates_template_#{@template.id}_bold" } Beispieltext
-            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :font2 }, data: { turbo_method: :delete })
+            %td.text-end= btn_link_to(t('a.delete'), { action: :remove_file, type: :font2 }, data: { turbo_method: :delete, turbo_confirm: 'Zweite Schriftart wirklich löschen?' })
           - else
             %td Nicht angegeben
             %td
@@ -52,5 +52,6 @@
 .row
   .col-lg-6.mt-3
     = card_body('Vorschau') do
-      = link_to preview_competition_certificates_template_path(id: @template.id), class: 'gallery-item', data: { type: 'image', gallery: 'certificates-preview', title: @template.name } do
-        = image_tag preview_competition_certificates_template_path(id: @template.id), alt: "Vorschau: #{@template.name}", id: 'certificates-template-preview'
+      - preview_path = preview_competition_certificates_template_path(id: @template.id, v: Certificates::Preview.new(@template).version)
+      = link_to preview_path, class: 'gallery-item', data: { type: 'image', gallery: 'certificates-preview', title: @template.name } do
+        = image_tag preview_path, alt: "Vorschau: #{@template.name}", id: 'certificates-template-preview'

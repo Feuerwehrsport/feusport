@@ -15,6 +15,11 @@ class Certificates::Preview
     [template.cache_key_with_version, *%i[image font font2].map { |file| template.public_send(file).blob&.checksum }]
   end
 
+  # Für die Bild-URL, damit der Browser nach Änderungen nicht das alte Bild aus seinem Cache zeigt
+  def version
+    Digest::SHA256.hexdigest(ActiveSupport::Cache.expand_cache_key(cache_key))[0, 16]
+  end
+
   # { data:, content_type: }
   def image
     Rails.cache.fetch(['certificates/preview', *cache_key], expires_in: 2.weeks) { render }

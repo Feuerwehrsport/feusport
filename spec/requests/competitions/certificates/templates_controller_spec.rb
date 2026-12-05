@@ -6,6 +6,10 @@ RSpec.describe 'competitions/certificates/templates' do
   let(:competition) { create(:competition) }
   let(:user) { competition.users.first }
 
+  before do
+    view_sanitizer.gsub(/preview\?v=\h+/, 'preview?v=VERSION')
+  end
+
   describe 'manage templates' do
     it 'uses CRUD' do
       sign_in user
@@ -122,7 +126,8 @@ RSpec.describe 'competitions/certificates/templates' do
       expect(response).to have_http_status(:not_modified)
 
       get "/#{competition.year}/#{competition.slug}/certificates/templates/#{template.id}"
-      expect(response.body).to include(%(class="gallery-item"), %(src="#{path}"))
+      version = Certificates::Preview.new(template.reload).version
+      expect(response.body).to include(%(class="gallery-item"), %(src="#{path}?v=#{version}"))
     end
 
     it 'requires access' do

@@ -32,6 +32,14 @@ RSpec.describe Certificates::Preview do
     expect(Exports::Pdf::Certificates::Export).to have_received(:perform).twice
   end
 
+  it 'changes the version when the template changes' do
+    version = described_class.new(template.reload).version
+    expect(described_class.new(template.reload).version).to eq version
+
+    create(:certificates_text_field, :free_text, template:)
+    expect(described_class.new(template.reload).version).not_to eq version
+  end
+
   it 'falls back to mutool' do
     allow(ActiveStorage::Previewer::PopplerPDFPreviewer).to receive(:pdftoppm_exists?).and_return(false)
     expect(image_type(preview.image[:data])).to be_present
