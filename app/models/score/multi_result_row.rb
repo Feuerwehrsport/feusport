@@ -34,6 +34,11 @@ class Score::MultiResultRow
     best_result_entry
   end
 
+  # Zweikampfzeit für den Vergleich mit der persönlichen Bestzeit
+  def personal_best_result_entry
+    best_result_entry
+  end
+
   def result_entry_from(result, position: 0)
     entries = sorted_result_rows.find { |row| row.result == result }&.result_entries || []
     entries[position]

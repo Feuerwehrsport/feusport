@@ -24,7 +24,7 @@
         %td.hide-xs= row.entity&.bib_number
       %td
         = row.entity.full_name
-        = personal_best_badge(row.entity&.fire_sport_statistics_person, row.best_result_entry)
+        = personal_best_badge(row.entity&.fire_sport_statistics_person, row.personal_best_result_entry)
       %td.hide-xs= row.entity&.team&.shortcut_name
       %td
         %strong= row.best_result_entry.human_time

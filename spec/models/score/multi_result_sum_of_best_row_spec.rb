@@ -50,6 +50,7 @@ RSpec.describe 'Score::MultiResultSumOfBestRow' do
         expect(rows[0].entity).to eq person2
         expect(rows[0].best_result_entry.time).to eq 3931
         expect(rows[0].calculate(position: 1)).to eq 3933
+        expect(rows[0].personal_best_result_entry).to eq rows[0].best_result_entry
         expect(rows[0].rank).to eq 1
 
         expect(rows[1].entity).to eq person5

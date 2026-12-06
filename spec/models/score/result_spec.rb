@@ -113,6 +113,14 @@ RSpec.describe Score::Result do
           expect(rows[4].result_entry_from(list2).time).to eq 2040
           expect(rows[4].best_result_entry.time).to eq 2040
         end
+
+        it 'compares the best single run with the personal best' do
+          rows = result.rows
+          expect(rows[0].personal_best_result_entry.time).to eq 1911
+          expect(rows[0].personal_best_result_entry.list).to eq list2
+          expect(rows[2].personal_best_result_entry.time).to eq 2111
+          expect(rows[3].personal_best_result_entry.time).to eq 1912
+        end
       end
 
       describe 'supports Certificates::StorageSupport' do

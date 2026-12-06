@@ -32,6 +32,11 @@ Score::ResultRow = Struct.new(:entity, :result, :group_result) do
     best_result_entry
   end
 
+  # Bester Einzellauf für den Vergleich mit der persönlichen Bestzeit, auch bei der Summe aus zwei Läufen
+  def personal_best_result_entry
+    result_entries.first
+  end
+
   def result_entry_from(list)
     @list_entries.select { |entry| entry.list == list }.min
   end
