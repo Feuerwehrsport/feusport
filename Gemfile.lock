@@ -517,9 +517,6 @@ GEM
     unicode-emoji (4.3.0)
     uri (1.1.2)
     useragent (0.16.11)
-    valid_email2 (8.1.0)
-      activemodel (>= 6.0)
-      mail (~> 2.5)
     vcr (6.4.1)
     warden (1.2.9)
       rack (>= 2.0.9)
@@ -604,7 +601,6 @@ DEPENDENCIES
   spec_views
   sprockets-rails
   turbo-rails
-  valid_email2
   vcr
   web-console
   webmock

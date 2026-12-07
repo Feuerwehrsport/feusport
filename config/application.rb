@@ -50,7 +50,8 @@ module Feusport
     config.active_record.encryption.key_derivation_salt = ENV.fetch('ENCRYPTION_KEY_DERIVATION_SALT', nil)
     config.active_record.encryption.primary_key = ENV.fetch('ENCRYPTION_PRIMARY_KEY', nil)
 
-    config.x.email_validation = { mx: true }
+    # E-Mail-Adressen per DNS prüfen (MX-, A- oder AAAA-Eintrag), siehe EmailValidator
+    config.x.email_dns_check = true
     config.x.feuerwehrsport_statistik = {
       url: 'https://feuerwehrsport-statistik.de',
       token: ENV.fetch('FEUERWEHRSPORT_STATISTIK_TOKEN', nil),

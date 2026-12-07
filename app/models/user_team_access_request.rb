@@ -39,7 +39,7 @@ class UserTeamAccessRequest < ApplicationRecord
   auto_strip_attributes :email, :text
 
   schema_validations
-  validates :email, 'valid_email_2/email': Rails.configuration.x.email_validation
+  validates :email, email: true
   validates :team, same_competition: true
 
   def valid_token?(other)

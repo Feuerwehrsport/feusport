@@ -156,6 +156,7 @@ de:
       accepted: muss akzeptiert werden
       blank: muss ausgefüllt werden
       confirmation: stimmt nicht mit %{attribute} überein
+      email_domain_without_mail: hat eine Domain, die keine E-Mails annimmt
       empty: muss ausgefüllt werden
       equal_to: muss genau %{count} sein
       even: muss gerade sein
