@@ -12,7 +12,7 @@ RSpec.describe ApplicationHelper do
 
     it 'returns links with preview for representable documents' do
       document = create(:document, competition:, title: 'Lageplan',
-                                   file: Rack::Test::UploadedFile.new(Rails.root.join('spec/fixtures/files/pixel.jpg')))
+                                   file: Rack::Test::UploadedFile.new(file_fixture('pixel.jpg')))
       base = "/#{competition.year}/#{competition.slug}"
 
       expect(helper.documents_link_array(competition.reload)).to eq [
