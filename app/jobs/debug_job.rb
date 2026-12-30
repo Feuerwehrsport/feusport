@@ -16,7 +16,7 @@ class DebugJob < ApplicationJob
     return if message&.strip.blank?
 
     send_message(
-      "Interesting log lines on #{`hostname`}",
+      "Interesting log lines on #{Socket.gethostname}",
       message,
     )
   end
@@ -33,16 +33,17 @@ class DebugJob < ApplicationJob
     current_file.write(failed_ids)
 
     errors = failed_jobs.first(20).map { |job| job.error.dup }
-    errors.each { |e| e['backtrace'] = e.fetch('backtrace', []).first(5) }
+    errors.each { |e| e['backtrace'] = Array(e['backtrace']).first(5) }
 
     send_message(
-      "#{failed_jobs.count} solid queue jobs failed on #{`hostname`}",
+      "#{failed_jobs.count} solid queue jobs failed on #{Socket.gethostname}",
       "#{errors.map { |e| JSON.pretty_generate(e) }.join("\n\n--NEXT--\n\n")}" \
       "\n\nLink: https://feusport.de/admin-jobs",
     )
   end
 
   def send_message(subject, message)
+    subject = "[feusport] #{subject}"
     IO.popen(
       "/usr/bin/mail -s #{Shellwords.escape(subject)} #{Shellwords.escape(Rails.configuration.debug_email_address)}",
       'w',
